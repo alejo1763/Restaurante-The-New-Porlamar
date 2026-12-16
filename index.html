@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The New Porlamar | Mariscos, Grill & Karaoke Bar • San Lorenzo</title>
+  <style>
+    :root {
+      --bg: #07131e;
+      --surface: #0d2030;
+      --surface-2: #142d42;
+      --text: #f7f4ee;
+      --muted: #b4c7d6;
+      --accent: #e86343;
+      --accent-hover: #d14e2f;
+      --gold: #f0b95b;
+      --teal: #38b2ac;
+      --border: rgba(255, 255, 255, 0.11);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 92px;
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 19, 30, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand span {
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(125deg, rgba(7, 19, 30, 0.92) 35%, rgba(13, 32, 48, 0.75)),
+                  url("https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1500&q=80") center/cover no-repeat;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px 32px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .pill {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(56, 178, 172, 0.16);
+      color: #7fe3dd;
+      border: 1px solid rgba(56, 178, 172, 0.35);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.08;
+      max-width: 18ch;
+    }
+
+    .hero p {
+      color: #dde8f0;
+      max-width: 60ch;
+      font-size: 1rem;
+    }
+
+    .hero-highlights {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .highlight-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    /* MAIN & FILTERS */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .search-bar {
+      width: 100%;
+      max-width: 340px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* MENU GRID */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 185px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--gold);
+      color: #0b1926;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+
+    .card-price {
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+      font-size: 1.05rem;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.89rem;
+      flex: 1;
+    }
+
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .option-group select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.86rem;
+    }
+
+    /* INFO & UBICACIÓN */
+    .info-box {
+      margin-top: 48px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+
+    .info-box img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      max-height: 270px;
+      object-fit: cover;
+    }
+
+    /* FLOATING BAR & DRAWER */
+    .floating-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 720px;
+      background: #10273b;
+      border: 1px solid rgba(240, 185, 91, 0.45);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      z-index: 50;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+
+    .cart-drawer.open {
+      display: flex;
+    }
+
+    .cart-panel {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      height: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .cart-item {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notes-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.88rem;
+      resize: vertical;
+      min-height: 68px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="#inicio" class="brand">
+        THE NEW PORLAMAR
+        <span>Karaoke Bar & Grill • The Lobster Place</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#menu">Menú</a>
+        <a href="#ubicacion">Ubicación y Horarios</a>
+      </nav>
+      <button class="btn" id="openCartTopBtn">Pedido (<span id="topCartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-card">
+      <span class="pill">San Lorenzo, Valle • Zona Restaurantes</span>
+      <h1>Mariscos frescos, parrilla y atardeceres frente al manglar</h1>
+      <p>
+        Todos nuestros productos son seleccionados con la mejor calidad para brindarte el mejor platillo en tu mesa.
+        Disfruta langosta, pescado frito, ceviches, curiles y carnes a la parrilla junto a nuestro faro panorámico.
+      </p>
+      <div class="hero-highlights">
+        <span class="highlight-chip">Abierto todos los días: 11:00 AM – 9:00 PM</span>
+        <span class="highlight-chip">Faro panorámico y vista a los manglares</span>
+        <span class="highlight-chip">Pedidos y reservas por WhatsApp</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#menu" class="btn">Explorar menú y pedir</a>
+        <a href="https://wa.me/50432342194" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp +504 3234-2194</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENÚ -->
+  <main id="menu">
+    <div class="section-header">
+      <div>
+        <h2>Nuestro Menú</h2>
+        <p>Precios en Lempiras (HNL) • Selecciona tus platillos para enviar tu orden o reserva por WhatsApp</p>
+      </div>
+      <input type="search" id="menuSearch" class="search-bar" placeholder="Buscar plato (ej. langosta, pescado, ceviche)..." />
+    </div>
+
+    <div class="filters" id="categoryFilters"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <!-- UBICACIÓN Y HORARIOS -->
+    <section class="info-box" id="ubicacion">
+      <div>
+        <span class="pill">Visítanos en San Lorenzo</span>
+        <h2 style="margin-top: 8px; margin-bottom: 10px;">The New Porlamar</h2>
+        <p style="color: var(--muted); margin-bottom: 8px;">
+          <strong>Dirección:</strong> Final de la Cabaña, The New Porlamar, 52102 San Lorenzo, Valle, Honduras (Zona Restaurantes).
+        </p>
+        <p style="color: var(--muted); margin-bottom: 8px;">
+          <strong>Horario de atención:</strong> Lunes a Domingo de 11:00 AM a 9:00 PM.
+        </p>
+        <p style="color: var(--muted); margin-bottom: 16px;">
+          <strong>WhatsApp / Teléfono:</strong> +504 3234-2194 • <strong>Facebook:</strong> The New Porlamar
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="https://wa.me/50432342194?text=Hola%20The%20New%20Porlamar%2C%20quisiera%20hacer%20un%20pedido%20o%20reservar%20mesa."
+             target="_blank" rel="noopener" class="btn">
+            Escribir por WhatsApp
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=The+New+Porlamar+San+Lorenzo+Valle+Honduras"
+             target="_blank" rel="noopener" class="btn btn-outline">
+            Cómo llegar en Google Maps
+          </a>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
+             alt="Vista costera de The New Porlamar en San Lorenzo, Valle" />
+      </div>
+    </section>
+  </main>
+
+  <!-- BARRA FLOTANTE -->
+  <div class="floating-bar">
+    <div>
+      <strong id="barSummary">0 productos</strong>
+      <div style="font-size: 0.85rem; color: var(--gold);">Total: L <span id="barTotal">0</span></div>
+    </div>
+    <button class="btn" id="openCartBottomBtn">Ver orden</button>
+  </div>
+
+  <!-- CARRITO LATERAL -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-panel">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3>Tu Orden</h3>
+          <button class="btn btn-outline" id="closeCartBtn" style="padding:6px 12px;">Cerrar</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer"></div>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:14px; display:flex; flex-direction:column; gap:12px;">
+        <label style="font-size:0.86rem; color:var(--muted);">
+          Notas adicionales (para llevar, hora de llegada, término o cantidad de personas):
+          <textarea class="notes-input" id="orderNotes" placeholder="Ej. Para recoger a la 1:00 PM / Mesa para 4 personas..."></textarea>
+        </label>
+        <div style="display:flex; justify-content:space-between; font-size:1.1rem; font-weight:800;">
+          <span>Total estimado:</span>
+          <span style="color:var(--gold);">L <span id="drawerTotal">0</span></span>
+        </div>
+        <button class="btn" id="sendWhatsAppBtn" style="width:100%;">Enviar orden por WhatsApp</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const RESTAURANT_INFO = {
+      name: "The New Porlamar",
+      location: "Final de la Cabaña, San Lorenzo, Valle, Honduras",
+      whatsapp: "50432342194",
+      currency: "L"
+    };
+
+    const IMG = {
+      pescadoFrito: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=900&q=80",
+      langosta: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=900&q=80",
+      camarones: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80",
+      mariscosMix: "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=900&q=80",
+      ceviche: "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?auto=format&fit=crop&w=900&q=80",
+      sopa: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80",
+      ensalada: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80",
+      carne: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80",
+      pollo: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80",
+      paella: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=900&q=80",
+      pasta: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=900&q=80",
+      burger: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",
+      bebidas: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80",
+      postre: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80"
+    };
+
+    const MENU_ITEMS = [
+      /* MARISCOS */
+      {
+        id: "pescado-frito",
+        category: "Mariscos",
+        name: "Pescado Frito Fresco",
+        badge: "Popular",
+        price: 290,
+        image: IMG.pescadoFrito,
+        description: "Pescado entero dorado al momento acompañado de tajadas de banano verde, encurtido y salsa de la casa.",
+        options: [
+          { label: "1 Lb", extraPrice: 0 },
+          { label: "1 ½ Lb", extraPrice: 50 },
+          { label: "2 Lb", extraPrice: 100 }
+        ]
+      },
+      {
+        id: "combinada-porlamar-3",
+        category: "Mariscos",
+        name: "Combinada Porlamar (3 Personas)",
+        badge: "Para compartir",
+        price: 1650,
+        image: IMG.mariscosMix,
+        description: "Banquete marinero especial de la casa ideal para compartir entre 3 personas con variedad de mariscos y guarniciones."
+      },
+      {
+        id: "mar-y-tierra",
+        category: "Mariscos",
+        name: "Mar y Tierra",
+        price: 660,
+        image: IMG.mariscosMix,
+        description: "Servido con camarón, filete de pescado, filete de res y todo empanizado."
+      },
+      {
+        id: "langosta-al-gusto",
+        category: "Mariscos",
+        name: "Langosta al Gusto",
+        badge: "Especialidad",
+        price: 580,
+        image: IMG.langosta,
+        description: "Langosta fresca servida con papas o tajadas, ensalada verde y arroz.",
+        options: [
+          { label: "Al ajillo", extraPrice: 0 },
+          { label: "A la plancha", extraPrice: 0 },
+          { label: "Vapor", extraPrice: 0 }
+        ]
+      },
+      {
+        id: "langosta-salsa-camarones",
+        category: "Mariscos",
+        name: "Langosta en Salsa de Camarones",
+        price: 680,
+        image: IMG.langosta,
+        description: "Langosta bañada en salsa cremosa de camarones, servida con papas o tajadas, ensalada verde y arroz."
+      },
+      {
+        id: "plato-mixto",
+        category: "Mariscos",
+        name: "Plato Mixto de Mariscos",
+        price: 750,
+        image: IMG.mariscosMix,
+        description: "Selección variada de mariscos de la casa con acompañamientos tradicionales."
+      },
+      {
+        id: "pescado-relleno-camaron",
+        category: "Mariscos",
+        name: "Pescado Relleno con Camarón",
+        price: 580,
+        image: IMG.pescadoFrito,
+        description: "Pescado entero relleno de camarones sazonados con guarniciones de la casa."
+      },
+      {
+        id: "camaron-al-gusto",
+        category: "Mariscos",
+        name: "Camarón al Gusto",
+        price: 420,
+        image: IMG.camarones,
+        description: "Servido con papas o tajadas, ensalada verde y arroz.",
+        options: [
+          { label: "A la plancha", extraPrice: 0 },
+          { label: "Al ajillo", extraPrice: 0 },
+          { label: "Entomatado", extraPrice: 0 },
+          { label: "Encebollado", extraPrice: 0 },
+          { label: "Empanizado", extraPrice: 0 },
+          { label: "A la mantequilla", extraPrice: 0 },
+          { label: "Jalapeño", extraPrice: 0 },
+          { label: "Salsa de hongos", extraPrice: 0 }
+        ]
+      },
+      {
+        id: "filete-de-pescado",
+        category: "Mariscos",
+        name: "Filete de Pescado",
+        price: 450,
+        image: IMG.pescadoFrito,
+        description: "Servido con papas fritas o tajadas, ensalada verde y arroz.",
+        options: [
+          { label: "A la plancha", extraPrice: 0 },
+          { label: "Al ajillo", extraPrice: 0 },
+          { label: "Entomatado", extraPrice: 0 },
+          { label: "Encebollado", extraPrice: 0 },
+          { label: "Empanizado", extraPrice: 0 },
+          { label: "A la mantequilla", extraPrice: 0 },
+          { label: "Jalapeño", extraPrice: 0 }
+        ]
+      },
+      {
+        id: "filete-pescado-salsa-camaron",
+        category: "Mariscos",
+        name: "Filete de Pescado en Salsa de Camarón",
+        price: 550,
+        image: IMG.pescadoFrito,
+        description: "Filete de pescado bañado en salsa de camarón, servido con papas o tajadas, ensalada verde y arroz."
+      },
+      {
+        id: "caracol-al-gusto",
+        category: "Mariscos",
+        name: "Caracol al Gusto",
+        price: 450,
+        image: IMG.mariscosMix,
+        description: "Servido con papas o tajadas, ensalada verde y arroz.",
+        options: [
+          { label: "Al ajillo", extraPrice: 0 },
+          { label: "A la plancha", extraPrice: 0 },
+          { label: "Vapor", extraPrice: 0 }
+        ]
+      },
+      {
+        id: "pincho-de-camaron",
+        category: "Mariscos",
+        name: "Pincho de Camarón",
+        price: 320,
+        image: IMG.camarones,
+        description: "Servido con papas o tajadas, ensalada verde y arroz."
+      },
+
+      /* ENTRADAS */
+      {
+        id: "coctel-de-curiles",
+        category: "Entradas",
+        name: "Cóctel de Curiles",
+        badge: "Clásico del Sur",
+        price: 290,
+        image: IMG.ceviche,
+        description: "Curiles frescos preparados al estilo tradicional de San Lorenzo con limón, cebolla y especias."
+      },
+      {
+        id: "coctel-de-camaron",
+        category: "Entradas",
+        name: "Cóctel de Camarón",
+        price: 300,
+        image: IMG.ceviche,
+        description: "Camarones frescos en salsa coctelera de la casa."
+      },
+      {
+        id: "ceviche-pescado",
+        category: "Entradas",
+        name: "Ceviche de Pescado",
+        price: 320,
+        image: IMG.ceviche,
+        description: "Trozos de pescado fresco marinados en jugo de limón con cebolla morada y cilantro."
+      },
+      {
+        id: "ceviche-camaron",
+        category: "Entradas",
+        name: "Ceviche de Camarón",
+        price: 340,
+        image: IMG.ceviche,
+        description: "Camarón marinado en limón con vegetales frescos y galletas o totopos."
+      },
+      {
+        id: "ceviche-caracol",
+        category: "Entradas",
+        name: "Ceviche de Caracol",
+        price: 360,
+        image: IMG.ceviche,
+        description: "Caracol fresco curtido en limón al estilo costero."
+      },
+      {
+        id: "ceviche-mixto",
+        category: "Entradas",
+        name: "Ceviche Mixto",
+        price: 460,
+        image: IMG.ceviche,
+        description: "Combinación fresca de mariscos marinados en limón y especias."
+      },
+      {
+        id: "ceviche-peruano",
+        category: "Entradas",
+        name: "Ceviche Peruano",
+        price: 530,
+        image: IMG.ceviche,
+        description: "Preparación especial estilo peruano con leche de tigre y mariscos."
+      },
+      {
+        id: "ceviche-de-amor",
+        category: "Entradas",
+        name: "Ceviche de Amor",
+        price: 650,
+        image: IMG.ceviche,
+        description: "Ceviche especial de la casa con selección premium de mariscos."
+      },
+
+      /* SOPAS Y ENSALADAS */
+      {
+        id: "sopa-marinera",
+        category: "Sopas y Ensaladas",
+        name: "Sopa Marinera",
+        badge: "Favorita",
+        price: 480,
+        image: IMG.sopa,
+        description: "Sopa marinera cremosa de la casa con selección de mariscos frescos.",
+        options: [
+          { label: "Sopa Marinera Tradicional", extraPrice: 0 },
+          { label: "Sopa Marinera con Caracol", extraPrice: 150 },
+          { label: "Sopa Marinera con Langosta", extraPrice: 300 }
+        ]
+      },
+      {
+        id: "sopa-de-langosta",
+        category: "Sopas y Ensaladas",
+        name: "Sopa de Langosta",
+        price: 480,
+        image: IMG.sopa,
+        description: "Sopa elaborada con langosta fresca y el sazón tradicional de Porlamar."
+      },
+      {
+        id: "sopa-de-caracol",
+        category: "Sopas y Ensaladas",
+        name: "Sopa de Caracol",
+        price: 430,
+        image: IMG.sopa,
+        description: "Sopa tradicional de caracol con leche de coco y verduras."
+      },
+      {
+        id: "sopa-de-camaron",
+        category: "Sopas y Ensaladas",
+        name: "Sopa de Camarón",
+        price: 390,
+        image: IMG.sopa,
+        description: "Caldo sustancioso de camarones frescos con verduras."
+      },
+      {
+        id: "ensalada-caesar-pollo",
+        category: "Sopas y Ensaladas",
+        name: "Ensalada Caesar con Filete de Pollo",
+        price: 325,
+        image: IMG.ensalada,
+        description: "Lechuga romana fresca, aderezo Caesar, croutones, queso parmesano y pechuga a la plancha."
+      },
+      {
+        id: "ensalada-de-camarones",
+        category: "Sopas y Ensaladas",
+        name: "Ensalada de Camarones",
+        price: 360,
+        image: IMG.ensalada,
+        description: "Mix de vegetales frescos coronado con camarones salteados."
+      },
+      {
+        id: "ensalada-porlamar",
+        category: "Sopas y Ensaladas",
+        name: "Ensalada Porlamar",
+        price: 320,
+        image: IMG.ensalada,
+        description: "Ensalada especial de la casa con ingredientes frescos."
+      },
+
+      /* CARNES */
+      {
+        id: "churrasco-jalapena",
+        category: "Carnes",
+        name: "Churrasco a la Jalapeña",
+        price: 485,
+        image: IMG.carne,
+        description: "Corte de res asado a la parrilla bañado en salsa jalapeña con guarniciones."
+      },
+      {
+        id: "big-daddy-porlamar",
+        category: "Carnes",
+        name: "Big Daddy Porlamar",
+        badge: "Corte Especial",
+        price: 580,
+        image: IMG.carne,
+        description: "Corte especial de la casa servido con guarniciones."
+      },
+      {
+        id: "churrasco-de-camaron",
+        category: "Carnes",
+        name: "Churrasco de Camarón",
+        price: 650,
+        image: IMG.carne,
+        description: "Corte de churrasco acompañado con camarones al estilo Porlamar."
+      },
+      {
+        id: "filet-mignon-res",
+        category: "Carnes",
+        name: "Filet Mignon de Res",
+        price: 480,
+        image: IMG.carne,
+        description: "Medallón de lomito de res tierno preparado a tu término."
+      },
+      {
+        id: "milanesa-de-res",
+        category: "Carnes",
+        name: "Milanesa de Res",
+        price: 420,
+        image: IMG.carne,
+        description: "Servido con arroz, papas fritas y ensalada verde."
+      },
+      {
+        id: "chuleta-cerdo-gusto",
+        category: "Carnes",
+        name: "Chuleta de Cerdo al Gusto",
+        price: 290,
+        image: IMG.carne,
+        description: "Chuleta de cerdo acompañada de arroz, tajadas o papas fritas.",
+        options: [
+          { label: "Frita", extraPrice: 0 },
+          { label: "Encebollada", extraPrice: 0 },
+          { label: "Entomatada", extraPrice: 0 }
+        ]
+      },
+      {
+        id: "filete-cerdo-plancha",
+        category: "Carnes",
+        name: "Filete de Cerdo a la Plancha",
+        price: 280,
+        image: IMG.carne,
+        description: "Servido con arroz, tajadas, ensalada verde y chismol."
+      },
+      {
+        id: "pincho-mixto",
+        category: "Carnes",
+        name: "Pincho Mixto",
+        price: 350,
+        image: IMG.carne,
+        description: "Brocheta mixta asada a la parrilla con acompañamientos."
+      },
+      {
+        id: "filete-pollo-gusto",
+        category: "Carnes",
+        name: "Filete de Pollo al Gusto",
+        price: 320,
+        image: IMG.pollo,
+        description: "Pechuga de pollo servida con arroz, papas fritas y ensalada verde.",
+        options: [
+          { label: "A la plancha", extraPrice: 0 },
+          { label: "Encebollado", extraPrice: 0 },
+          { label: "Entomatado", extraPrice: 0 },
+          { label: "Empanizado", extraPrice: 0 }
+        ]
+      },
+      {
+        id: "pollo-al-vino",
+        category: "Carnes",
+        name: "Pollo al Vino",
+        price: 385,
+        image: IMG.pollo,
+        description: "Pechuga de pollo bañada en salsa al vino con guarniciones."
+      },
+      {
+        id: "medallones-de-pollo",
+        category: "Carnes",
+        name: "Medallones de Pollo",
+        price: 300,
+        image: IMG.pollo,
+        description: "Medallones de pechuga de pollo jugosos con acompañamientos de la casa."
+      },
+
+      /* ARROCES Y PASTAS */
+      {
+        id: "paella-porlamar",
+        category: "Arroces y Pastas",
+        name: "Paella Porlamar",
+        badge: "Especialidad",
+        price: 485,
+        image: IMG.paella,
+        description: "Arroz estilo paella preparado con mariscos variados y especias de la casa."
+      },
+      {
+        id: "arroz-marinero",
+        category: "Arroces y Pastas",
+        name: "Arroz Marinero",
+        price: 385,
+        image: IMG.paella,
+        description: "Arroz salteado con mezcla de mariscos frescos."
+      },
+      {
+        id: "arroz-con-camaron",
+        category: "Arroces y Pastas",
+        name: "Arroz con Camarón",
+        price: 330,
+        image: IMG.paella,
+        description: "Arroz sazonado con camarones salteados."
+      },
+      {
+        id: "arroz-con-pollo",
+        category: "Arroces y Pastas",
+        name: "Arroz con Pollo",
+        price: 280,
+        image: IMG.paella,
+        description: "Arroz tradicional preparado con trozos de pollo y vegetales."
+      },
+      {
+        id: "espaguetti-camarones",
+        category: "Arroces y Pastas",
+        name: "Espaguetti con Camarones en Salsa Roja",
+        price: 385,
+        image: IMG.pasta,
+        description: "Pasta espaguetti bañada en salsa roja de la casa con camarones."
+      },
+      {
+        id: "fetuccini-de-pollo",
+        category: "Arroces y Pastas",
+        name: "Fetuccini de Pollo",
+        price: 385,
+        image: IMG.pasta,
+        description: "Pasta fetuccini cremosa acompañada de tiras de pechuga de pollo."
+      },
+
+      /* EMPAREDADOS Y PICAR */
+      {
+        id: "hamburguesa-porlamar-pescado",
+        category: "Emparedados y Picar",
+        name: "Hamburguesa Porlamar con Filete de Pescado",
+        price: 290,
+        image: IMG.burger,
+        description: "Servida con filete de pescado dorado, vegetales frescos y papas fritas."
+      },
+      {
+        id: "hamburguesa-doble-carne",
+        category: "Emparedados y Picar",
+        name: "Hamburguesa Doble Carne",
+        price: 250,
+        image: IMG.burger,
+        description: "Doble torta de carne a la parrilla con queso y papas fritas."
+      },
+      {
+        id: "hamburguesa-sencilla",
+        category: "Emparedados y Picar",
+        name: "Hamburguesa Sencilla con Papas Fritas",
+        price: 185,
+        image: IMG.burger,
+        description: "Hamburguesa clásica acompañada de orden de papas fritas."
+      },
+      {
+        id: "club-sandwich",
+        category: "Emparedados y Picar",
+        name: "Club Sandwich",
+        price: 230,
+        image: IMG.burger,
+        description: "Servido con jamón, pollo, queso, papa y ensalada."
+      },
+      {
+        id: "sandwich-pepito-cubano",
+        category: "Emparedados y Picar",
+        name: "Sandwich Pepito o Cubano con Pan Francés",
+        price: 220,
+        image: IMG.burger,
+        description: "Preparado en pan francés crujiente con papas fritas.",
+        options: [
+          { label: "Sandwich Pepito con Pan Francés", extraPrice: 0 },
+          { label: "Sandwich Cubano con Pan Francés", extraPrice: 0 }
+        ]
+      },
+      {
+        id: "deditos-de-pescado",
+        category: "Emparedados y Picar",
+        name: "Deditos de Pescado",
+        price: 180,
+        image: IMG.pescadoFrito,
+        description: "Tiras de pescado empanizadas crujientes con salsa tártara."
+      },
+      {
+        id: "plato-de-boca",
+        category: "Emparedados y Picar",
+        name: "Plato de Boca (Para compartir)",
+        price: 600,
+        image: IMG.mariscosMix,
+        description: "Bandeja surtida de bocas ideales para compartir en grupo."
+      },
+      {
+        id: "tostones-de-queso",
+        category: "Emparedados y Picar",
+        name: "Tostones de Queso",
+        price: 185,
+        image: IMG.burger,
+        description: "Tostones crujientes acompañados de queso."
+      },
+      {
+        id: "orden-papa-tajadas",
+        category: "Emparedados y Picar",
+        name: "Orden de Papa o Tajadas",
+        price: 100,
+        image: IMG.burger,
+        description: "Porción individual para acompañar.",
+        options: [
+          { label: "Orden de Papa", extraPrice: 0 },
+          { label: "Orden de Tajadas", extraPrice: 0 }
+        ]
+      },
+
+      /* BEBIDAS, POSTRES Y EXTRAS */
+      {
+        id: "limonadas-y-frescos",
+        category: "Bebidas y Postres",
+        name: "Limonadas y Fresco Natural",
+        badge: "Popular",
+        price: 80,
+        image: IMG.bebidas,
+        description: "Bebidas refrescantes preparadas al momento.",
+        options: [
+          { label: "Fresco Natural (De temporada)", extraPrice: 0 },
+          { label: "Limonada Porlamar", extraPrice: 5 },
+          { label: "Limonada con Soda", extraPrice: 10 }
+        ]
+      },
+      {
+        id: "cocteles-y-cervezas",
+        category: "Bebidas y Postres",
+        name: "Cervezas y Cocteles",
+        price: 48,
+        image: IMG.bebidas,
+        description: "Cervezas frías, micheladas y cocteles preparados.",
+        options: [
+          { label: "Cerveza Nacional", extraPrice: 0 },
+          { label: "Cerveza Extranjera", extraPrice: 37 },
+          { label: "Piña Colada", extraPrice: 112 },
+          { label: "Margarita", extraPrice: 112 },
+          { label: "Michelada", extraPrice: 132 }
+        ]
+      },
+      {
+        id: "refrescos-y-agua",
+        category: "Bebidas y Postres",
+        name: "Refrescos, Té Frío, Gatorade y Agua",
+        price: 35,
+        image: IMG.bebidas,
+        description: "Bebidas embotelladas frías.",
+        options: [
+          { label: "Agua", extraPrice: 0 },
+          { label: "Refresco de Botella", extraPrice: 0 },
+          { label: "Refresco Portátil", extraPrice: 5 },
+          { label: "Té Frío", extraPrice: 10 },
+          { label: "California", extraPrice: 10 },
+          { label: "Gatorade", extraPrice: 10 }
+        ]
+      },
+      {
+        id: "postres-porlamar",
+        category: "Bebidas y Postres",
+        name: "Postres (Tres Leches o Flan de Coco)",
+        price: 80,
+        image: IMG.postre,
+        description: "El cierre dulce perfecto después de tus mariscos.",
+        options: [
+          { label: "Tres Leches", extraPrice: 0 },
+          { label: "Flan de Coco", extraPrice: 0 }
+        ]
+      },
+      {
+        id: "ordenes-y-extras",
+        category: "Bebidas y Postres",
+        name: "Órdenes y Extras",
+        price: 25,
+        image: IMG.pescadoFrito,
+        description: "Complementos individuales adicionales para tu orden.",
+        options: [
+          { label: "Tortilla", extraPrice: 0 },
+          { label: "Arroz", extraPrice: 0 },
+          { label: "Limones", extraPrice: 0 },
+          { label: "Encurtido", extraPrice: 5 },
+          { label: "Empaque Comida", extraPrice: -15 },
+          { label: "Vaso Desechable", extraPrice: -20 }
+        ]
+      }
+    ];
+
+    const categories = ["Todos", ...new Set(MENU_ITEMS.map((item) => item.category))];
+    let activeCategory = "Todos";
+    let searchTerm = "";
+    let cart = [];
+
+    const filtersEl = document.getElementById("categoryFilters");
+    const gridEl = document.getElementById("menuGrid");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = `filter-btn ${cat === activeCategory ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderFilters();
+          renderMenu();
+        };
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function computeCardUnitPrice(item) {
+      const optSelect = document.getElementById(`opt-${item.id}`);
+      const optExtra = optSelect ? Number(optSelect.value) : 0;
+      return item.price + optExtra;
+    }
+
+    function formatPriceLabel(price) {
+      return `L ${price.toLocaleString("es-HN")}`;
+    }
+
+    function updateCardPriceDisplay(item) {
+      const priceLabel = document.getElementById(`price-${item.id}`);
+      if (priceLabel) {
+        priceLabel.textContent = formatPriceLabel(computeCardUnitPrice(item));
+      }
+    }
+
+    function renderMenu() {
+      gridEl.innerHTML = "";
+      const filtered = MENU_ITEMS.filter((item) => {
+        const matchesCat = activeCategory === "Todos" || item.category === activeCategory;
+        const q = searchTerm.toLowerCase().trim();
+        const matchesSearch = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<p style="color:var(--muted);">No se encontraron platillos con "${searchTerm}".</p>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const badgeHtml = item.badge ? `<span class="badge">${item.badge}</span>` : "";
+
+        const optionsHtml = item.options
+          ? `<div class="option-group">
+               <label for="opt-${item.id}" style="color:var(--muted); font-weight:600;">Opción / Presentación:</label>
+               <select id="opt-${item.id}">
+                 ${item.options.map((o) => {
+                   const finalOptPrice = item.price + o.extraPrice;
+                   return `<option value="${o.extraPrice}" data-label="${o.label}">${o.label} — L ${finalOptPrice.toLocaleString("es-HN")}</option>`;
+                 }).join("")}
+               </select>
+             </div>`
+          : "";
+
+        card.innerHTML = `
+          <div>
+            <div class="card-img-wrap">
+              ${badgeHtml}
+              <img src="${item.image}" alt="${item.name}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">${item.name}</h3>
+                <span class="card-price" id="price-${item.id}">${formatPriceLabel(item.price)}</span>
+              </div>
+              <p class="card-desc">${item.description}</p>
+              ${optionsHtml}
+            </div>
+          </div>
+          <div style="padding: 0 16px 16px;">
+            <button class="btn" style="width:100%;" id="add-${item.id}">Agregar a la orden</button>
+          </div>
+        `;
+
+        gridEl.appendChild(card);
+
+        const optSelect = document.getElementById(`opt-${item.id}`);
+        if (optSelect) {
+          optSelect.onchange = () => updateCardPriceDisplay(item);
+        }
+
+        document.getElementById(`add-${item.id}`).onclick = () => {
+          const unitPrice = computeCardUnitPrice(item);
+          let variantText = "";
+
+          if (optSelect) {
+            const selectedOpt = optSelect.options[optSelect.selectedIndex];
+            variantText = selectedOpt.getAttribute("data-label");
+          }
+
+          const cartKey = `${item.id}::${variantText}`;
+          const existing = cart.find((c) => c.key === cartKey);
+
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cart.push({
+              key: cartKey,
+              name: item.name,
+              variant: variantText,
+              unitPrice,
+              qty: 1
+            });
+          }
+
+          renderCart();
+        };
+      });
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+
+      document.getElementById("topCartCount").textContent = totalQty;
+      document.getElementById("barSummary").textContent = `${totalQty} ${totalQty === 1 ? "producto" : "productos"}`;
+      document.getElementById("barTotal").textContent = totalPrice.toLocaleString("es-HN");
+      document.getElementById("drawerTotal").textContent = totalPrice.toLocaleString("es-HN");
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `<p style="color:var(--muted); font-size:0.92rem;">Tu orden está vacía. Selecciona algún platillo del menú.</p>`;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = "";
+      cart.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <div>
+            <strong>${item.name}</strong>
+            ${item.variant ? `<div style="font-size:0.8rem; color:var(--muted);">${item.variant}</div>` : ""}
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+            </div>
+          </div>
+          <div style="font-weight:700; color:var(--gold); white-space:nowrap;">
+            L ${(item.unitPrice * item.qty).toLocaleString("es-HN")}
+          </div>
+        `;
+        cartItemsContainer.appendChild(div);
+      });
+    }
+
+    window.changeQty = function (index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    };
+
+    document.getElementById("menuSearch").oninput = (e) => {
+      searchTerm = e.target.value;
+      renderMenu();
+    };
+
+    document.getElementById("openCartTopBtn").onclick = () => cartDrawer.classList.add("open");
+    document.getElementById("openCartBottomBtn").onclick = () => cartDrawer.classList.add("open");
+    document.getElementById("closeCartBtn").onclick = () => cartDrawer.classList.remove("open");
+    cartDrawer.onclick = (e) => {
+      if (e.target === cartDrawer) cartDrawer.classList.remove("open");
+    };
+
+    document.getElementById("sendWhatsAppBtn").onclick = () => {
+      if (cart.length === 0) {
+        alert("Agrega al menos un platillo antes de enviar tu orden por WhatsApp.");
+        return;
+      }
+
+      const notes = document.getElementById("orderNotes").value.trim();
+      const total = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+      const lines = cart.map(
+        (i) => `• ${i.qty}x ${i.name}${i.variant ? ` [${i.variant}]` : ""} = L ${(i.unitPrice * i.qty).toLocaleString("es-HN")}`
+      );
+
+      const text = [
+        `Hola ${RESTAURANT_INFO.name}, me gustaría hacer esta orden:`,
+        ...lines,
+        `Total estimado: L ${total.toLocaleString("es-HN")}`,
+        notes ? `Notas: ${notes}` : null
+      ].filter(Boolean).join("\n");
+
+      const url = `https://wa.me/${RESTAURANT_INFO.whatsapp}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener");
+    };
+
+    renderFilters();
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
